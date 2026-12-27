@@ -72,7 +72,7 @@ ENV PYTHONUNBUFFERED=1 \
     DATA_DIR=/data \
     SCALABLE_CLI_INSTALL_DIR=/opt/scalable-cli
 
-RUN apt-get update && apt-get install -y --no-install-recommends sqlcipher \
+RUN apt-get update && apt-get install -y --no-install-recommends sqlcipher libatomic1 \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --system --gid 1000 ${USER_TO_USE} \
     && useradd  --system --uid 1000 --gid ${USER_TO_USE} --home /app --shell /usr/bin/bash ${USER_TO_USE}

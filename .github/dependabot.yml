@@ -21,6 +21,8 @@ updates:
         applies-to: security-updates
         patterns:
           - "*"
+    allow:
+      - dependency-type: "all"
 
   - package-ecosystem: "npm"
     directory: "/source/frontend"

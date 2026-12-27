@@ -1,6 +1,5 @@
 from dataclasses import asdict, dataclass
 from functools import lru_cache
-from typing import cast
 
 from schwifty import registry
 
@@ -43,12 +42,9 @@ def is_tested(provider: str, name: str) -> bool:
 
 def _schwifty_index() -> dict[str, dict]:
     index = {}
-    for bank in cast("list[dict]", registry.get("bank")):
-        if bank.get("country_code") != "DE":
-            continue
-        bank_code = bank["bank_code"]
-        if bank_code not in index or bank.get("primary"):
-            index[bank_code] = bank
+    for bank in registry.get_banks_by_country("DE"):
+        if bank.bank_code not in index or bank.primary:
+            index[bank.bank_code] = asdict(bank)
     return index
 
 
