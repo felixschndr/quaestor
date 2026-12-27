@@ -66,6 +66,7 @@ export const DATETIME_CREATED_NEWER = '2026-05-21T10:00:00Z'
 export const CONTRACT_NAME = 'Netflix'
 export const CONTRACT_NAME_GYM = 'Fitnessstudio'
 export const DATE_PREVIOUS_YEAR = '2025-12-20'
+export const YEARS_AHEAD = 10
 
 export const VERSION_CURRENT = '0.1.0'
 export const VERSION_LATEST = '0.1.9'

@@ -13,7 +13,7 @@ import {
   popoverTriggerClassName,
 } from '@/components/ui/popover'
 import { useDateFnsLocale } from '@/components/stats/chartTheme'
-import { addYears, format, isValid, parseISO, startOfYear } from 'date-fns'
+import { addYears, endOfYear, format, isValid, parseISO, startOfYear } from 'date-fns'
 
 export interface DatePickerProps {
   id?: string
@@ -23,13 +23,23 @@ export interface DatePickerProps {
   placeholder?: string
   className?: string
   max?: string
+  yearsAhead?: number
 }
 
-function DatePicker({ id, value, onChange, placeholder, className, max }: DatePickerProps) {
+function DatePicker({
+  id,
+  value,
+  onChange,
+  placeholder,
+  className,
+  max,
+  yearsAhead,
+}: DatePickerProps) {
   const [open, setOpen] = useState(false)
   const locale = useDateFnsLocale()
   const selected = value ? parseIsoDate(value) : undefined
   const maxDate = max ? parseIsoDate(max) : undefined
+  const endMonth = maxDate ?? (yearsAhead ? endOfYear(addYears(new Date(), yearsAhead)) : undefined)
 
   const fullLabel = selected ? formatDate(selected) : (placeholder ?? '')
   const shortLabel = selected ? formatDateShortWeekday(selected) : (placeholder ?? '')
@@ -75,7 +85,7 @@ function DatePicker({ id, value, onChange, placeholder, className, max }: DatePi
           // year list ends with the current year.
           captionLayout="dropdown"
           startMonth={startOfYear(addYears(new Date(), -DROPDOWN_YEARS_BACK))}
-          endMonth={maxDate}
+          endMonth={endMonth}
           selected={selected}
           defaultMonth={selected}
           disabled={maxDate ? { after: maxDate } : undefined}

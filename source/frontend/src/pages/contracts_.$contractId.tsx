@@ -222,6 +222,8 @@ export function ContractDetailView({
   )
 }
 
+const CONTRACT_END_YEARS_AHEAD = 10
+
 function ContractEndDateEditor({
   endDate,
   onChange,
@@ -249,6 +251,7 @@ function ContractEndDateEditor({
         value={endDate ?? ''}
         placeholder={t('contracts.endDatePlaceholder')}
         className="flex-1"
+        yearsAhead={CONTRACT_END_YEARS_AHEAD}
         onChange={(next) => void change(next || null)}
       />
       {endDate ? (

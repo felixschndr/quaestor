@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 import '@/i18n'
 
 import { DatePicker, DROPDOWN_YEARS_BACK } from '@/components/ui/date-picker'
-import { DATE_PREVIOUS_YEAR, DATE_TODAY } from '@/test/constants'
+import { DATE_PREVIOUS_YEAR, DATE_TODAY, YEARS_AHEAD } from '@/test/constants'
 
 const DECEMBER = '11' // month option values are zero-based
 
@@ -38,5 +38,13 @@ describe('DatePicker', () => {
     await user.click(screen.getByRole('button'))
     const limitedYears = within(screen.getAllByRole('combobox')[1]).getAllByRole('option')
     expect(limitedYears.at(-1)).toHaveTextContent(DATE_PREVIOUS_YEAR.slice(0, 4))
+  })
+
+  it('extends the year list into the future with yearsAhead', async () => {
+    const user = userEvent.setup()
+    render(<DatePicker value={DATE_TODAY} yearsAhead={YEARS_AHEAD} onChange={vi.fn()} />)
+    await user.click(screen.getByRole('button'))
+    const years = within(screen.getAllByRole('combobox')[1]).getAllByRole('option')
+    expect(years.at(-1)).toHaveTextContent(String(new Date().getFullYear() + YEARS_AHEAD))
   })
 })
